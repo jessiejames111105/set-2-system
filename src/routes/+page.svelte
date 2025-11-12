@@ -44,13 +44,13 @@
   });
 
   // Current active section for student portal
-  let activeSection = $state('grades');
+  let activeSection = $state('schedule');
   
   // Request ID to open in document modal (when navigating from notification)
   let documentRequestIdToOpen = $state(null);
   
   // Current active section for teacher portal
-  let teacherActiveSection = $state('students');
+  let teacherActiveSection = $state('schedule');
   
   // Current active section for admin portal
   let adminActiveSection = $state('dashboard');
@@ -108,7 +108,7 @@
   // Handle back navigation from class list to class management
   function handleBackToClassManagement() {
     selectedClass = null;
-    teacherActiveSection = 'students';
+    teacherActiveSection = 'schedule';
   }
   
   // Store selected class information
@@ -142,8 +142,8 @@
   // Handle logout
   async function handleLogout() {
     await authStore.logout();
-    activeSection = 'grades'; // Reset to default section
-    teacherActiveSection = 'students'; // Reset teacher section
+    activeSection = 'schedule'; // Reset to default section
+    teacherActiveSection = 'schedule'; // Reset teacher section
     adminActiveSection = 'dashboard'; // Reset admin section
   }
 
@@ -184,7 +184,7 @@
         onnavigate={handleNavigation}
       />
       
-      <main class="content-area">
+      <main class="student content-area">
         {#if activeSection === 'profile'}
           <StudentProfile />
         {:else if activeSection === 'grades'}
@@ -201,8 +201,6 @@
           <StudentTodoList />
         {/if}
       </main>
-
-      <StudentMenu {activeSection} {isNavRailVisible} onnavigate={handleNavigation} />
     </div>
   {:else if authState.userType === 'teacher'}
     <!-- Teacher Portal -->
@@ -218,7 +216,7 @@
         onnavigate={handleTeacherNavigation}
       />
       
-      <main class="content-area">
+      <main class="teacher content-area">
         {#if teacherActiveSection === 'profile'}
           <TeacherProfile />
         {:else if teacherActiveSection === 'schedule'}
@@ -234,8 +232,6 @@
           <TeacherClassSelection onNavigateToClassList={handleNavigateToClassList} />
         {/if}
       </main>
-
-      <TeacherMenu {teacherActiveSection} {teacherNavRailVisible} onnavigate={handleTeacherNavigation} teacherId={authState.userData?.id} />
     </div>
   {:else if authState.userType === 'admin'}
     <!-- Admin Portal -->
@@ -251,7 +247,7 @@
         onNavigateToSettings={handleAdminNavigateToSettings}
       />
       
-      <main class="content-area">
+      <main class="admin-content-area">
         {#if adminActiveSection === 'dashboard'}
           <AdminDashboard />
         {:else if adminActiveSection === 'account-creation'}

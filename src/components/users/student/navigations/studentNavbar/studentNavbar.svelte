@@ -145,15 +145,6 @@
 	<div class="navbar-container">
 		<!-- Left section - Hamburger menu and Logo/Title -->
 		<div class="navbar-left">
-			<!-- Hamburger menu button (desktop only) -->
-			<button 
-				class="icon-button hamburger-menu" 
-				onclick={onToggleNavRail}
-				aria-label="Toggle navigation menu"
-			>
-				<span class="material-symbols-outlined">menu</span>
-			</button>
-			
 			<div class="logo-section">
 				<span class="material-symbols-outlined logo-icon">school</span>
 				<span class="app-title">Welcome, {displayName}</span>
@@ -171,20 +162,6 @@
 				<span class="material-symbols-outlined">
 					{isDarkMode ? 'light_mode' : 'dark_mode'}
 				</span>
-			</button>
-
-			<!-- Notifications button -->
-			<button 
-				class="icon-button notifications-button" 
-				onclick={() => onnavigate('notifications')}
-				aria-label="Notifications"
-			>
-				<span class="material-symbols-outlined">notifications</span>
-				{#if unreadNotificationCount > 0}
-					<span class="navbar-notification-badge">
-						{unreadNotificationCount > 99 ? '99+' : unreadNotificationCount}
-					</span>
-				{/if}
 			</button>
 
 			<!-- User profile section with dropdown -->

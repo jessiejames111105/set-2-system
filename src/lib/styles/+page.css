@@ -37,6 +37,19 @@
   left: 0;
   right: 0;
   padding: 0;
+  background-color: var(--md-sys-color-surface);
+  transition: left 150ms cubic-bezier(.2,.9,.2,1), background-color var(--transition-normal) !important;
+  overflow: visible;
+  height: 100vh;
+}
+
+.admin-content-area {
+  position: fixed;
+  top: 64px; /* Account for fixed navbar height */
+  bottom: 64px; /* Account for fixed bottom menu height */
+  left: 0;
+  right: 0;
+  padding: 0;
   border-top-left-radius: 20px;
   background-color: var(--md-sys-color-surface);
   transition: left 150ms cubic-bezier(.2,.9,.2,1), background-color var(--transition-normal) !important;
@@ -44,6 +57,14 @@
 }
 
 .content-area > * {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: visible;
+  padding: var(--spacing-lg);
+  scroll-behavior: smooth;
+}
+
+.admin-content-area > * {
   height: 100%;
   overflow-y: auto;
   overflow-x: visible;
@@ -69,14 +90,6 @@
   background: var(--md-sys-color-outline);
 }
 
-.admin-portal {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  overflow: hidden;
-  position: relative;
-}
-
 /* Desktop layout adjustments */
 @media (min-width: 768px) {
   .app-container {
@@ -88,7 +101,7 @@
     background-color: var(--md-sys-color-surface-container-low);
   }
 
-  .content-area {
+  .admin-content-area {
     left: 230px;
     top: 64px; /* Account for navbar height */
     bottom: 0; /* No bottom menu on desktop */
@@ -96,9 +109,7 @@
   }
 
   /* Adjust content area when navigation rail is expanded */
-  .student-portal.nav-rail-collapsed .content-area, 
-  .teacher-portal.nav-rail-collapsed .content-area,
-  .admin-portal.nav-rail-collapsed .content-area {
+  .admin-portal.nav-rail-collapsed .admin-content-area {
     left: 73px;
     transition: left 150ms cubic-bezier(.2,.9,.2,1);
   }
